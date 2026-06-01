@@ -1,0 +1,6 @@
+PyQt5
+Pillow
+sympy
+pycryptodome
+pytest
+bandit

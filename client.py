@@ -2,6 +2,7 @@
 import socket
 import threading
 import time
+import ast
 from need_module import json,ctypes,sys,os
 from tkinter import scrolledtext,messagebox
 from tkinter.filedialog import askopenfilename
@@ -162,7 +163,7 @@ class ChatClient():
             if json_data['message_type'] == "init_message":
                 self.scr1.insert("end", f'欢迎{json_data["content"]}加入聊天室' + '\n', 'red')
                 print(json_data["online_user"])
-                user_list = eval(json_data["online_user"])
+                user_list = ast.literal_eval(json_data["online_user"])
                 for user in user_list:
                     if str(user) not in self.fri_list.get_children() and str(user) != self.name:  # 如果不在列表中
                         self.fri_list.insert('', 2, str(user), text=str(user).center(24), values=("1"), tags='其他用户')

@@ -41,7 +41,7 @@ class Emoji(object):
             x = 40
             y = 366
             for i in range(0,28):
-                self.buttom_list.append(Button(self.root, command=eval(self.bb_list[i]), image=self.pic_list[i], relief=FLAT, bd=0))
+                self.buttom_list.append(Button(self.root, command=getattr(self, self.bb_list[i].replace("self.", "")), image=self.pic_list[i], relief=FLAT, bd=0))
                 self.buttom_list[i].place(x=x, y=y)
                 print(f"self.b1.place(x={x}, y={y})")
                 if (i+1)%7==0 and i!=0:
