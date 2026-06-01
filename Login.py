@@ -1,5 +1,4 @@
 #该模块控制登录事件,同时也是各个模块的集合
-import os
 import sys
 from Sign_Up import SignWindow  # 注册所需要的自定义库
 from Admin import AdminWindow
@@ -7,14 +6,11 @@ from Database import Database
 from Main import Main
 
 try:
-    import PyQt5
-except ModuleNotFoundError:
-    os.system("pip install PyQt5")
-    from PyQt5.Qt import *
-else:
     from PyQt5.QtWidgets import QApplication, QWidget, QPushButton, QLabel, QLineEdit, QFrame, QMessageBox, QComboBox
     from PyQt5.QtGui import QIcon, QFont
     from PyQt5.QtCore import Qt
+except ModuleNotFoundError as exc:
+    raise ModuleNotFoundError("PyQt5 is required. Run: python -m pip install -r requirements.txt") from exc
 
 
 class MyWindow(QWidget):
